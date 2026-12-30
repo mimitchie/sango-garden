@@ -1,0 +1,140 @@
+
+> test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: first birth at 36h, parent snapshot, repeat at 48h
+ok 1 - first birth at 36h, parent snapshot, repeat at 48h
+  ---
+  duration_ms: 8.806477
+  type: 'test'
+  ...
+# Subtest: off freezes cooldown but not growth
+ok 2 - off freezes cooldown but not growth
+  ---
+  duration_ms: 5.847435
+  type: 'test'
+  ...
+# Subtest: rate applies prospectively
+ok 3 - rate applies prospectively
+  ---
+  duration_ms: 4.58799
+  type: 'test'
+  ...
+# Subtest: offline descendants and capacity
+ok 4 - offline descendants and capacity
+  ---
+  duration_ms: 30.908291
+  type: 'test'
+  ...
+# Subtest: different species cannot breed
+ok 5 - different species cannot breed
+  ---
+  duration_ms: 2.191526
+  type: 'test'
+  ...
+# Subtest: backup restore no elapsed progress
+ok 6 - backup restore no elapsed progress
+  ---
+  duration_ms: 1.014007
+  type: 'test'
+  ...
+# Subtest: invalid backup rejected
+ok 7 - invalid backup rejected
+  ---
+  duration_ms: 0.821742
+  type: 'test'
+  ...
+# Subtest: roundtrip preserves all fields
+ok 8 - roundtrip preserves all fields
+  ---
+  duration_ms: 17.169454
+  type: 'test'
+  ...
+# Subtest: previous recovery
+ok 9 - previous recovery
+  ---
+  duration_ms: 6.193291
+  type: 'test'
+  ...
+# Subtest: invalid data rejected
+ok 10 - invalid data rejected
+  ---
+  duration_ms: 4.348676
+  type: 'test'
+  ...
+# Subtest: capacity and ID monotonicity
+ok 11 - capacity and ID monotonicity
+  ---
+  duration_ms: 8.724423
+  type: 'test'
+  ...
+# Subtest: corrupt main never overwrites good previous
+ok 12 - corrupt main never overwrites good previous
+  ---
+  duration_ms: 0.260893
+  type: 'test'
+  ...
+# Subtest: storage failure leaves timestamp unchanged
+ok 13 - storage failure leaves timestamp unchanged
+  ---
+  duration_ms: 0.227548
+  type: 'test'
+  ...
+# Subtest: 24h maturity exact
+ok 14 - 24h maturity exact
+  ---
+  duration_ms: 4.104439
+  type: 'test'
+  ...
+# Subtest: tap cap 12h
+ok 15 - tap cap 12h
+  ---
+  duration_ms: 11.578774
+  type: 'test'
+  ...
+# Subtest: late taps can finish
+ok 16 - late taps can finish
+  ---
+  duration_ms: 2.484668
+  type: 'test'
+  ...
+# Subtest: equipment prospective only
+ok 17 - equipment prospective only
+  ---
+  duration_ms: 1.901013
+  type: 'test'
+  ...
+# Subtest: clock rollback no growth or tap
+ok 18 - clock rollback no growth or tap
+  ---
+  duration_ms: 2.263256
+  type: 'test'
+  ...
+# Subtest: new stock does not inherit elapsed time
+ok 19 - new stock does not inherit elapsed time
+  ---
+  duration_ms: 0.217437
+  type: 'test'
+  ...
+# Subtest: growth survives save reload
+ok 20 - growth survives save reload
+  ---
+  duration_ms: 4.484979
+  type: 'test'
+  ...
+# Subtest: legacy state initializes clock without retroactive growth
+ok 21 - legacy state initializes clock without retroactive growth
+  ---
+  duration_ms: 0.281182
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 309.409191
