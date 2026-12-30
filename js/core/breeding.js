@@ -1,0 +1,5 @@
+import {add,free} from './state.js';
+export const COOLDOWN=43200;
+export function adjacent(a,b){return a!==b&&Math.abs(a%5-b%5)<=1&&Math.abs(Math.floor(a/5)-Math.floor(b/5))<=1}
+export function candidates(s){if(!s.breedingEnabled)return [];let ready=s.stocks.filter(a=>a.matureAt!==null&&a.breedingRemainingSeconds===0),cells=free(s),out=[];for(let i=0;i<ready.length;i++)for(let j=i+1;j<ready.length;j++){let a=ready[i],b=ready[j];if(a.species!==b.species||!adjacent(a.cell,b.cell))continue;let spots=cells.filter(c=>adjacent(c,a.cell)&&adjacent(c,b.cell));if(spots.length)out.push({a,b,spots})}return out}
+export function births(s,now,rng=Math.random){let count=0;for(;;){let options=candidates(s);if(!options.length)return count;let {a,b,spots}=options[Math.floor(rng()*options.length)];let child=add(s,a.species,now);child.cell=spots[Math.floor(rng()*spots.length)];child.parents=[a,b].map(p=>({id:p.id,species:p.species,variant:p.variant,appearance:{...p.appearance},genes:structuredClone(p.genes)}));for(let p of [a,b]){p.breedingRemainingSeconds=COOLDOWN;p.breedingCount++}count++}}

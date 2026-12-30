@@ -1,0 +1,9 @@
+import {births} from './breeding.js';
+export const MATURITY=86400,TAP_CAP=43200,TAP=120;
+export function initClock(s,now=Date.now()){s.growthRate??=1;s.breedingRate??=1;s.clockAt??=now;return s}
+export function advance(s,now,rng=Math.random){if(!Number.isFinite(now))throw Error('invalid clock');initClock(s,now);if(now<s.clockAt)return false;let t=s.clockAt;for(;;){births(s,t,rng);if(t>=now)break;let next=now;for(let a of s.stocks){if(a.matureAt===null)next=Math.min(next,Math.max(t,a.bornAt)+(MATURITY-a.growthSeconds)/s.growthRate*1000);else if(s.breedingEnabled&&a.breedingRemainingSeconds>0)next=Math.min(next,t+a.breedingRemainingSeconds/s.breedingRate*1000)}if(next<=t)next=Math.min(now,t+0.001);for(let a of s.stocks){if(a.matureAt===null){let dt=Math.max(0,next-Math.max(t,a.bornAt))/1000*s.growthRate;a.growthSeconds=Math.min(MATURITY,a.growthSeconds+dt);if(MATURITY-a.growthSeconds<1e-7){a.growthSeconds=MATURITY;a.matureAt=next}}else if(s.breedingEnabled){a.breedingRemainingSeconds=Math.max(0,a.breedingRemainingSeconds-(next-t)/1000*s.breedingRate);if(a.breedingRemainingSeconds<1e-7)a.breedingRemainingSeconds=0}}t=next}s.clockAt=now;return true}
+export function tap(s,id,now){if(!advance(s,now))return 0;let a=s.stocks.find(a=>a.id===id);if(!a||a.matureAt!==null)return 0;let amount=Math.min(TAP,TAP_CAP-a.tapReductionSeconds,MATURITY-a.growthSeconds);a.tapReductionSeconds+=amount;a.growthSeconds+=amount;if(a.growthSeconds===MATURITY)a.matureAt=now;return amount}
+export function setRate(s,rate,now){if(![1,1.5,2].includes(rate)||!advance(s,now))return false;s.growthRate=rate;return true}
+export function setBreeding(s,enabled,now){if(!advance(s,now))return false;s.breedingEnabled=!!enabled;births(s,now);return true}
+export function setBreedingRate(s,rate,now){if(![1,1.5,2].includes(rate)||!advance(s,now))return false;s.breedingRate=rate;return true}
+export function remaining(s,a){return (MATURITY-a.growthSeconds)/(s.growthRate??1)}
